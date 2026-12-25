@@ -1,0 +1,17 @@
+---
+// src/pages/authors/index.astro
+import Layout from '../../layouts/Layout.astro'
+import AuthorCard from '../../components/AuthorCard.astro'
+import { getAuthors } from '../../lib/cosmic'
+
+const authors = await getAuthors()
+---
+
+<Layout title="Authors">
+  <section class="mx-auto max-w-6xl px-4 py-10">
+    <h1 class="mb-8 font-serif text-4xl font-bold text-stone-900">Authors</h1>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {authors.map((author) => <AuthorCard author={author} />)}
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,15 @@
+---
+// src/pages/recipes/index.astro
+import Layout from '../../layouts/Layout.astro'
+import RecipeGrid from '../../components/RecipeGrid.astro'
+import { getRecipes } from '../../lib/cosmic'
+
+const recipes = await getRecipes()
+---
+
+<Layout title="Recipes">
+  <section class="mx-auto max-w-6xl px-4 py-10">
+    <h1 class="mb-8 font-serif text-4xl font-bold text-stone-900">All Recipes</h1>
+    <RecipeGrid recipes={recipes} />
+  </section>
+</Layout>
