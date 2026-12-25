@@ -1,0 +1,23 @@
+{
+  "protocol_version": "1.0",
+  "organization": {
+    "name": "CLI Onboarding Test Concierge",
+    "domain": "saffron-table.cosmic.site"
+  },
+  "agent": {
+    "protocols": [
+      {
+        "type": "conciergeprotocol.org/cap",
+        "endpoint": "https://dapi.cosmicjs.com/cap/v1/ck_f41ed47860c808d60d7edcc301e544d0",
+        "description": "Answers questions for CLI Onboarding Test Concierge"
+      }
+    ]
+  },
+  "extensions": {
+    "conciergeprotocol.org/cap": [
+      {
+        "version": "1"
+      }
+    ]
+  }
+}
