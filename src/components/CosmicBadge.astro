@@ -1,0 +1,42 @@
+---
+export interface Props {
+  bucketSlug: string
+}
+
+const { bucketSlug } = Astro.props
+const href = `https://www.cosmicjs.com?utm_source=bucket_${bucketSlug}&utm_medium=referral&utm_campaign=app_badge&utm_content=built_with_cosmic`
+---
+
+<div id="cosmic-badge" class="fixed bottom-5 right-5 z-50 hidden w-[180px]">
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="inline-flex w-full items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm font-medium text-[#11171A] no-underline shadow-[0_4px_12px_rgba(0,0,0,0.15)] transition-colors duration-200 hover:bg-gray-50"
+  >
+    <img src="https://cdn.cosmicjs.com/b67de7d0-c810-11ed-b01d-23d7b265c299-logo508x500.svg" alt="Cosmic Logo" class="h-5 w-5" />
+    Built with Cosmic
+  </a>
+  <button
+    id="cosmic-badge-dismiss"
+    type="button"
+    aria-label="Dismiss badge"
+    class="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-gray-100 text-sm font-bold text-gray-800 hover:bg-gray-200"
+  >
+    ×
+  </button>
+</div>
+
+<script>
+  const badge = document.getElementById('cosmic-badge')
+  const dismiss = document.getElementById('cosmic-badge-dismiss')
+
+  if (badge && !localStorage.getItem('cosmic-badge-dismissed')) {
+    setTimeout(() => badge.classList.remove('hidden'), 1000)
+  }
+
+  dismiss?.addEventListener('click', () => {
+    badge?.classList.add('hidden')
+    localStorage.setItem('cosmic-badge-dismissed', 'true')
+  })
+</script>

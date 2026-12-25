@@ -1,0 +1,43 @@
+---
+import '../styles/globals.css'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import CosmicBadge from '../components/CosmicBadge.astro'
+import { bucketSlug } from '../lib/cosmic'
+
+export interface Props {
+  title: string
+  description?: string
+  image?: string
+}
+
+const { title, description = 'Home-cooked recipes with clear ingredients and steps.', image } = Astro.props
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {image && <meta property="og:image" content={image} />}
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="/dashboard-console-capture.js" is:inline></script>
+    <slot name="head" />
+      <script defer src="https://insights.cosmicinsights.dev/script.js" data-project="6b2e9b02330065d095eec629"></script>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <Header />
+    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
+      <slot />
+    </main>
+    <Footer />
+    <CosmicBadge bucketSlug={bucketSlug} />
+  </body>
+</html>

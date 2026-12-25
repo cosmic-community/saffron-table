@@ -1,0 +1,27 @@
+---
+import { formatMinutes, getTotalTime, toNumber } from '../lib/utils'
+
+export interface Props {
+  prep?: number | string
+  cook?: number | string
+  servings?: number | string
+}
+
+const { prep, cook, servings } = Astro.props
+const total = getTotalTime(prep, cook)
+const stats = [
+  { label: 'Prep time', value: formatMinutes(prep) },
+  { label: 'Cook time', value: formatMinutes(cook) },
+  { label: 'Total', value: formatMinutes(total) },
+  { label: 'Servings', value: toNumber(servings)?.toString() ?? 'N/A' },
+]
+---
+
+<dl class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 sm:grid-cols-4">
+  {stats.map((stat) => (
+    <div class="bg-white p-4 text-center">
+      <dt class="text-xs uppercase tracking-wide text-stone-500">{stat.label}</dt>
+      <dd class="mt-1 font-serif text-xl font-semibold text-stone-900">{stat.value}</dd>
+    </div>
+  ))}
+</dl>
